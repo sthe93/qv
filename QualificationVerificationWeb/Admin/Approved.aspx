@@ -24,6 +24,42 @@
         #divAddSecond {
             margin-bottom: 0px;
         }
+
+        .sla-indicator {
+            border-radius: 12px;
+            color: #fff;
+            display: inline-block;
+            font-weight: bold;
+            line-height: 1.2;
+            min-width: 94px;
+            padding: 4px 8px;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .sla-indicator-green {
+            background-color: #3a7d44;
+        }
+
+        .sla-indicator-orange {
+            background-color: #f0ad4e;
+        }
+
+        .sla-indicator-red {
+            background-color: #d9534f;
+        }
+
+        .sla-indicator-neutral {
+            background-color: #777;
+        }
+
+        .sla-expiry-date {
+            display: block;
+            font-size: 11px;
+            font-weight: normal;
+            margin-top: 2px;
+        }
+
     </style>
     <script type="text/javascript">  
         function pageLoad(sender, args) {
@@ -219,6 +255,16 @@
                                                     <asp:TemplateField HeaderText="Document Type">
                                                         <ItemTemplate>
                                                             <asp:Label ID="lblDocumentType" runat="server" Text='<%# Eval("DocumentType")%>' />
+                                                        </ItemTemplate>
+                                                    </asp:TemplateField>
+                                                    <asp:TemplateField HeaderText="SLA Status">
+                                                        <ItemTemplate>
+                                                            <asp:Label ID="lblSlaStatus" runat="server"
+                                                                       CssClass='<%# GetSlaCssClass(Eval("CreatedOnDate"), Eval("DocumentType")) %>'
+                                                                       Text='<%# GetSlaDisplayText(Eval("CreatedOnDate"), Eval("DocumentType")) %>'
+                                                                       ToolTip='<%# GetSlaToolTip(Eval("CreatedOnDate"), Eval("DocumentType")) %>' />
+                                                            <asp:Label ID="lblSlaExpiry" runat="server" CssClass="sla-expiry-date"
+                                                                       Text='<%# "Expires: " + GetSlaExpiryDateText(Eval("CreatedOnDate"), Eval("DocumentType")) %>' />
                                                         </ItemTemplate>
                                                     </asp:TemplateField>
                                                     <asp:TemplateField HeaderText="Surname">
