@@ -3723,6 +3723,7 @@
     <Compile Include="Helper\PayGate\PayGateService.cs" />
     <Compile Include="Helper\SecurityHelper.cs" />
     <Compile Include="Helper\Settings.cs" />
+    <Compile Include="Helper\SlaCalculator.cs" />
     <Compile Include="PagGateRedirect.aspx.cs">
       <DependentUpon>PagGateRedirect.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>

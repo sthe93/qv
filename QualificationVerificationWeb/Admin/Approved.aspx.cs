@@ -130,6 +130,33 @@ namespace QualificationVerificationWeb.Admin
              }
 
         }
+
+        public string GetSlaCssClass(object createdOnDate, object documentType)
+        {
+            return GetSlaCalculation(createdOnDate, documentType).CssClass;
+        }
+
+        public string GetSlaDisplayText(object createdOnDate, object documentType)
+        {
+            return GetSlaCalculation(createdOnDate, documentType).DisplayText;
+        }
+
+        public string GetSlaToolTip(object createdOnDate, object documentType)
+        {
+            return GetSlaCalculation(createdOnDate, documentType).ToolTip;
+        }
+
+        public string GetSlaExpiryDateText(object createdOnDate, object documentType)
+        {
+            var slaCalculation = GetSlaCalculation(createdOnDate, documentType);
+            return slaCalculation.ExpiryDate.HasValue ? slaCalculation.ExpiryDate.Value.ToString("yyyy/MM/dd") : "Not available";
+        }
+
+        private SlaCalculationResult GetSlaCalculation(object createdOnDate, object documentType)
+        {
+            return SlaCalculator.Calculate(Convert.ToString(createdOnDate), Convert.ToString(documentType));
+        }
+
         protected async void gvAllOrders_PageIndexChanging(object sender, GridViewPageEventArgs e)
         {
             gvAllOrders.PageIndex = e.NewPageIndex;
